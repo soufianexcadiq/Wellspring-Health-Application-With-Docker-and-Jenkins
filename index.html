@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#071713">
+    <meta name="description" content="WellSpring is a private health and wellness dashboard with practical calculators, daily check-ins, progress tracking, and educational guidance.">
+    <title>WellSpring | Health & Wellness Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#mainContent">Skip to content</a>
+
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32"><path d="M5 17h5l3-8 5 15 4-7h5"/></svg>
+          </span>
+          <div>
+            <strong>WellSpring</strong>
+            <span>Health, made clearer</span>
+          </div>
+        </div>
+
+        <nav class="main-nav">
+          <a class="nav-link active" href="#overview" data-section="overview">
+            <span aria-hidden="true">⌂</span> Overview
+          </a>
+          <a class="nav-link" href="#calculators" data-section="calculators">
+            <span aria-hidden="true">＋</span> Health calculators
+          </a>
+          <a class="nav-link" href="#progress" data-section="progress">
+            <span aria-hidden="true">↗</span> My progress
+          </a>
+          <a class="nav-link" href="#assistant" data-section="assistant">
+            <span aria-hidden="true">✦</span> Wellness assistant
+          </a>
+        </nav>
+
+        <div class="sidebar-card">
+          <span class="privacy-icon" aria-hidden="true">✓</span>
+          <div>
+            <strong>Private by design</strong>
+            <p>Your health data stays on this device and is never uploaded.</p>
+          </div>
+        </div>
+
+        <div class="sidebar-footer">
+          <button class="text-button" id="exportButton" type="button">Export my data</button>
+          <button class="text-button danger" id="resetButton" type="button">Reset dashboard</button>
+        </div>
+      </aside>
+
+      <main class="main-content" id="mainContent">
+        <header class="topbar">
+          <button class="menu-button" id="menuButton" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
+          <div>
+            <p class="eyebrow" id="todayLabel">Your wellness dashboard</p>
+            <h1>Good <span id="dayPeriod">morning</span><span id="greetingName"></span>.</h1>
+          </div>
+          <div class="topbar-actions">
+            <span class="local-badge"><span></span> Saved locally</span>
+            <button class="avatar-button" id="profileShortcut" type="button" aria-label="Open profile settings">WS</button>
+          </div>
+        </header>
+
+        <section class="dashboard-section" id="overview" aria-labelledby="overviewTitle">
+          <div class="hero-card">
+            <div class="hero-copy">
+              <p class="section-kicker">TODAY'S WELLNESS SNAPSHOT</p>
+              <h2 id="overviewTitle">Small choices add up.</h2>
+              <p id="heroInsight">Complete your profile and daily check-in to get a useful, personalized snapshot.</p>
+              <button class="primary-button" id="openCheckinButton" type="button">Complete daily check-in <span aria-hidden="true">→</span></button>
+            </div>
+            <div class="score-wrap" aria-label="Wellness score">
+              <div class="score-ring" id="scoreRing">
+                <div><strong id="wellnessScore">--</strong><span>out of 100</span></div>
+              </div>
+              <p>Daily balance score</p>
+            </div>
+            <div class="hero-orb hero-orb-one"></div>
+            <div class="hero-orb hero-orb-two"></div>
+          </div>
+
+          <div class="metric-grid" aria-label="Current wellness metrics">
+            <article class="metric-card">
+              <div class="metric-icon mint" aria-hidden="true">◒</div>
+              <div><span>Body mass index</span><strong id="bmiMetric">--</strong><small id="bmiStatus">Add your measurements</small></div>
+            </article>
+            <article class="metric-card">
+              <div class="metric-icon blue" aria-hidden="true">⌁</div>
+              <div><span>Daily energy target</span><strong><span id="calorieMetric">--</span> <em>kcal</em></strong><small id="calorieStatus">Based on your goal</small></div>
+            </article>
+            <article class="metric-card">
+              <div class="metric-icon cyan" aria-hidden="true">◇</div>
+              <div><span>Hydration target</span><strong><span id="waterMetric">--</span> <em>L</em></strong><small id="waterStatus">Personalized for your weight</small></div>
+            </article>
+            <article class="metric-card">
+              <div class="metric-icon purple" aria-hidden="true">☾</div>
+              <div><span>Last sleep</span><strong><span id="sleepMetric">--</span> <em>hrs</em></strong><small id="sleepStatus">Log today's check-in</small></div>
+            </article>
+          </div>
+
+          <div class="overview-grid">
+            <article class="panel profile-panel" id="profilePanel">
+              <div class="panel-heading">
+                <div>
+                  <p class="section-kicker">YOUR BASELINE</p>
+                  <h2>Health profile</h2>
+                </div>
+                <span class="required-note">Used only on this device</span>
+              </div>
+
+              <form id="profileForm" class="profile-form">
+                <label class="field wide">
+                  <span>Your name <small>optional</small></span>
+                  <input id="profileName" name="name" type="text" maxlength="30" placeholder="How should we greet you?">
+                </label>
+                <label class="field">
+                  <span>Age</span>
+                  <div class="input-unit"><input id="profileAge" name="age" type="number" min="16" max="100" value="30" required><span>years</span></div>
+                </label>
+                <label class="field">
+                  <span>Sex at birth</span>
+                  <select id="profileSex" name="sex">
+                    <option value="female">Female</option>
+                    <option value="male">Male</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Height</span>
+                  <div class="input-unit"><input id="profileHeight" name="height" type="number" min="120" max="230" value="170" required><span>cm</span></div>
+                </label>
+                <label class="field">
+                  <span>Weight</span>
+                  <div class="input-unit"><input id="profileWeight" name="weight" type="number" min="35" max="300" step="0.1" value="70" required><span>kg</span></div>
+                </label>
+                <label class="field wide">
+                  <span>Typical activity</span>
+                  <select id="profileActivity" name="activity">
+                    <option value="1.2">Mostly seated</option>
+                    <option value="1.375" selected>Light activity · 1–3 days/week</option>
+                    <option value="1.55">Moderate activity · 3–5 days/week</option>
+                    <option value="1.725">Very active · 6–7 days/week</option>
+                    <option value="1.9">Extremely active · physical job/training</option>
+                  </select>
+                </label>
+                <div class="field wide">
+                  <span>Current goal</span>
+                  <div class="segmented-control">
+                    <input type="radio" name="goal" id="goalLose" value="lose"><label for="goalLose">Lose gently</label>
+                    <input type="radio" name="goal" id="goalMaintain" value="maintain" checked><label for="goalMaintain">Maintain</label>
+                    <input type="radio" name="goal" id="goalGain" value="gain"><label for="goalGain">Gain gradually</label>
+                  </div>
+                </div>
+                <button class="secondary-button wide" type="submit">Save profile & recalculate</button>
+                <p class="form-message wide" id="profileMessage" role="status"></p>
+              </form>
+            </article>
+
+            <article class="panel daily-plan">
+              <div class="panel-heading">
+                <div>
+                  <p class="section-kicker">PERSONALIZED FOR YOU</p>
+                  <h2>Today's focus</h2>
+                </div>
+                <span class="sparkle" aria-hidden="true">✦</span>
+              </div>
+              <div id="focusList" class="focus-list">
+                <div class="focus-empty">Save your profile to create a practical daily plan.</div>
+              </div>
+              <div class="disclaimer compact">
+                <span aria-hidden="true">i</span>
+                <p>These are general wellness estimates—not medical advice. Your needs may differ.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="dashboard-section" id="calculators" aria-labelledby="calculatorTitle">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">KNOW YOUR NUMBERS</p>
+              <h2 id="calculatorTitle">Health calculators</h2>
+              <p>Practical estimates to support informed everyday choices.</p>
+            </div>
+          </div>
+
+          <div class="calculator-grid">
+            <article class="calculator-card">
+              <div class="calculator-title"><span class="metric-icon mint">◒</span><div><h3>BMI calculator</h3><p>Weight relative to height</p></div></div>
+              <form id="bmiForm" class="mini-form">
+                <label><span>Height</span><div class="input-unit"><input name="height" type="number" min="120" max="230" value="170" required><span>cm</span></div></label>
+                <label><span>Weight</span><div class="input-unit"><input name="weight" type="number" min="35" max="300" step="0.1" value="70" required><span>kg</span></div></label>
+                <button class="calculate-button" type="submit">Calculate BMI</button>
+              </form>
+              <div class="result-box" id="bmiResult" aria-live="polite"><span>Your result</span><strong>24.2</strong><small>Within the general healthy range</small></div>
+            </article>
+
+            <article class="calculator-card featured-calculator">
+              <div class="calculator-title"><span class="metric-icon blue">⌁</span><div><h3>Daily calorie needs</h3><p>Mifflin–St Jeor estimate</p></div></div>
+              <form id="calorieForm" class="mini-form compact-form">
+                <label><span>Age</span><input name="age" type="number" min="16" max="100" value="30" required></label>
+                <label><span>Sex</span><select name="sex"><option value="female">Female</option><option value="male">Male</option></select></label>
+                <label><span>Height (cm)</span><input name="height" type="number" min="120" max="230" value="170" required></label>
+                <label><span>Weight (kg)</span><input name="weight" type="number" min="35" max="300" step="0.1" value="70" required></label>
+                <label class="full"><span>Activity level</span><select name="activity"><option value="1.2">Mostly seated</option><option value="1.375" selected>Lightly active</option><option value="1.55">Moderately active</option><option value="1.725">Very active</option></select></label>
+                <button class="calculate-button full" type="submit">Estimate daily needs</button>
+              </form>
+              <div class="result-box" id="calorieResult" aria-live="polite"><span>Maintenance estimate</span><strong>1,929 kcal</strong><small>Use as a starting point, not a strict limit</small></div>
+            </article>
+
+            <article class="calculator-card">
+              <div class="calculator-title"><span class="metric-icon cyan">◇</span><div><h3>Hydration target</h3><p>Adjusted for movement and climate</p></div></div>
+              <form id="hydrationForm" class="mini-form">
+                <label><span>Weight</span><div class="input-unit"><input name="weight" type="number" min="35" max="300" step="0.1" value="70" required><span>kg</span></div></label>
+                <label><span>Exercise</span><div class="input-unit"><input name="exercise" type="number" min="0" max="300" value="30" required><span>min</span></div></label>
+                <label><span>Climate</span><select name="climate"><option value="0">Mild / indoor</option><option value="0.35">Warm</option><option value="0.7">Hot or very dry</option></select></label>
+                <button class="calculate-button" type="submit">Calculate hydration</button>
+              </form>
+              <div class="result-box" id="hydrationResult" aria-live="polite"><span>Suggested daily fluids</span><strong>2.8 L</strong><small>About 11–12 cups from drinks</small></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="dashboard-section" id="progress" aria-labelledby="progressTitle">
+          <div class="section-heading split-heading">
+            <div>
+              <p class="section-kicker">CONSISTENCY OVER PERFECTION</p>
+              <h2 id="progressTitle">Your progress</h2>
+              <p>Daily check-ins reveal patterns without judgment.</p>
+            </div>
+            <button class="secondary-button" id="progressCheckinButton" type="button">+ Add check-in</button>
+          </div>
+
+          <div class="progress-grid">
+            <article class="panel chart-panel">
+              <div class="chart-heading">
+                <div><h3>7-day wellness trend</h3><p>Combined sleep, hydration, movement, and mood</p></div>
+                <span class="trend-badge" id="trendBadge">Start tracking</span>
+              </div>
+              <div class="chart-wrap">
+                <canvas id="progressChart" height="260" aria-label="Seven day wellness score chart"></canvas>
+                <p class="chart-empty" id="chartEmpty">Your first check-in will start the chart.</p>
+              </div>
+            </article>
+
+            <article class="panel history-panel">
+              <div class="panel-heading"><div><p class="section-kicker">RECENT</p><h2>Check-in history</h2></div></div>
+              <div class="history-list" id="historyList">
+                <div class="history-empty"><span>○</span><p>No check-ins yet.<br>Start with how today feels.</p></div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="dashboard-section" id="assistant" aria-labelledby="assistantTitle">
+          <div class="assistant-shell">
+            <div class="assistant-info">
+              <span class="assistant-mark" aria-hidden="true">✦</span>
+              <p class="section-kicker">EDUCATIONAL WELLNESS GUIDE</p>
+              <h2 id="assistantTitle">Ask WellSpring</h2>
+              <p>Get simple explanations and practical ideas about sleep, hydration, movement, stress, calories, and your dashboard results.</p>
+              <div class="assistant-boundary">
+                <strong>What I can—and can't—do</strong>
+                <p>I can share general wellness education. I can't diagnose symptoms, prescribe treatment, or replace a qualified professional.</p>
+              </div>
+            </div>
+
+            <div class="chat-card">
+              <div class="chat-header">
+                <div><span class="online-dot"></span><strong>WellSpring guide</strong><small>Rule-based · no data leaves your browser</small></div>
+                <button id="clearChatButton" type="button" aria-label="Clear conversation">Clear</button>
+              </div>
+              <div class="chat-messages" id="chatMessages" aria-live="polite">
+                <div class="message assistant-message"><span class="message-avatar">✦</span><div><p>Hi! I can help you understand your wellness numbers or suggest a small next step. What would you like to explore?</p></div></div>
+              </div>
+              <div class="suggestion-row" id="suggestionRow">
+                <button type="button" data-question="How can I improve my sleep?">Improve my sleep</button>
+                <button type="button" data-question="Explain my BMI">Explain BMI</button>
+                <button type="button" data-question="How much water do I need?">Hydration tips</button>
+              </div>
+              <form class="chat-form" id="chatForm">
+                <label class="sr-only" for="chatInput">Ask a wellness question</label>
+                <input id="chatInput" type="text" maxlength="240" placeholder="Ask about sleep, hydration, movement…" autocomplete="off" required>
+                <button type="submit" aria-label="Send message">➤</button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <footer class="app-footer">
+          <span>WellSpring</span>
+          <p>For educational purposes only. Not medical advice or an emergency service.</p>
+        </footer>
+      </main>
+    </div>
+
+    <dialog class="checkin-dialog" id="checkinDialog">
+      <form method="dialog" class="dialog-card" id="checkinForm">
+        <button class="dialog-close" value="cancel" type="submit" aria-label="Close dialog">×</button>
+        <p class="section-kicker">A MOMENT FOR YOU</p>
+        <h2>Daily check-in</h2>
+        <p class="dialog-intro">A few honest numbers are more useful than perfect ones.</p>
+
+        <label class="field"><span>Date</span><input id="checkinDate" name="date" type="date" required></label>
+        <fieldset class="mood-field">
+          <legend>How are you feeling?</legend>
+          <div class="mood-options">
+            <input type="radio" name="mood" id="mood1" value="1"><label for="mood1"><span>😞</span>Low</label>
+            <input type="radio" name="mood" id="mood2" value="2"><label for="mood2"><span>😕</span>Rough</label>
+            <input type="radio" name="mood" id="mood3" value="3" checked><label for="mood3"><span>😐</span>Okay</label>
+            <input type="radio" name="mood" id="mood4" value="4"><label for="mood4"><span>🙂</span>Good</label>
+            <input type="radio" name="mood" id="mood5" value="5"><label for="mood5"><span>😊</span>Great</label>
+          </div>
+        </fieldset>
+        <div class="dialog-fields">
+          <label class="field"><span>Sleep</span><div class="input-unit"><input name="sleep" type="number" min="0" max="16" step="0.25" value="7" required><span>hrs</span></div></label>
+          <label class="field"><span>Water</span><div class="input-unit"><input name="water" type="number" min="0" max="10" step="0.1" value="2" required><span>L</span></div></label>
+          <label class="field"><span>Steps</span><div class="input-unit"><input name="steps" type="number" min="0" max="100000" step="100" value="6000" required><span>steps</span></div></label>
+          <label class="field"><span>Active minutes</span><div class="input-unit"><input name="activeMinutes" type="number" min="0" max="600" value="30" required><span>min</span></div></label>
+        </div>
+        <label class="field"><span>A short note <small>optional</small></span><textarea name="note" maxlength="120" placeholder="What influenced your day?"></textarea></label>
+        <button class="primary-button dialog-submit" value="default" type="submit">Save today's check-in</button>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js" defer></script>
+  </body>
+</html>
